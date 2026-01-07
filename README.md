@@ -47,7 +47,7 @@ Collection: weather_data
 
 Each document represents a weather snapshot for a city at a specific time.
 
-## Sample Document
+### Sample Document
 
 ```
     {
