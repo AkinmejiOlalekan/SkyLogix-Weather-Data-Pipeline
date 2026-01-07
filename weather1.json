@@ -1,0 +1,45 @@
+{
+    "coord": {
+        "lon": 3.3942,
+        "lat": 6.4551
+    },
+    "weather": [
+        {
+            "id": 801,
+            "main": "Clouds",
+            "description": "few clouds",
+            "icon": "02n"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": 29.13,
+        "feels_like": 36.04,
+        "temp_min": 29.13,
+        "temp_max": 29.13,
+        "pressure": 1009,
+        "humidity": 84,
+        "sea_level": 1009,
+        "grnd_level": 1008
+    },
+    "visibility": 10000,
+    "wind": {
+        "speed": 5.66,
+        "deg": 240
+    },
+    "clouds": {
+        "all": 20
+    },
+    "dt": 1767724838,
+    "sys": {
+        "type": 1,
+        "id": 1185,
+        "country": "NG",
+        "sunrise": 1767679146,
+        "sunset": 1767721491
+    },
+    "timezone": 3600,
+    "id": 2332459,
+    "name": "Lagos",
+    "cod": 200
+}
