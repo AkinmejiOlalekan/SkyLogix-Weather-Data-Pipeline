@@ -35,7 +35,7 @@ This project builds a simple, scalable, and cloud-ready data pipeline using the 
 
 The pipeline supports incremental data loading, deduplication, and historical analysis.
 
-## Project Archecture
+## Project Architecture
 
 ![Alt text](image/skyligix.gif)
 
