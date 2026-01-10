@@ -1,11 +1,23 @@
 import os
 import requests
+import logging
 
 from dotenv import load_dotenv
 from datetime import datetime
 from pymongo import MongoClient, UpdateOne
 
 load_dotenv()
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="{asctime} - {levelname} - {message}",
+    style="{",
+    datefmt="%Y-%m-%d %H:%M",
+    filename="process_etl.log",
+    encoding="utf-8",
+    filemode="a",
+)
+logger = logging.getLogger(__name__)
 
 MONGO_URI = os.getenv("MONGO_URI")
 DATABASE_NAME = "skylogix_weather"
@@ -33,7 +45,7 @@ class WeatherCollector:
         self.collection.create_index([("city", 1), ("timestamp", -1)])
         self.collection.create_index("updatedAt")
 
-        print ("Database indexes created successfully")
+        logger.info("Database indexes created successfully")
 
     def fetch_weather(self, city_info):
         """ Getting current weather for better performance """
@@ -53,7 +65,7 @@ class WeatherCollector:
             return response.json()
         
         except Exception as e:
-            print (f"Error fetching weather for {city_info['name']}: {e}")
+            logger.error(f"Error fetching weather for {city_info['name']}: {e}")
             return None
         
     def processed_weather_data(self, raw_data, city_name):
@@ -90,7 +102,7 @@ class WeatherCollector:
     def collect_all_weather(self):
         """ Main collection process """
 
-        print (f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Starting weather collection")
+        logger.info(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Starting weather collection")
         
         records = []
         for city in CITIES:
@@ -99,12 +111,12 @@ class WeatherCollector:
                 processed = self.processed_weather_data(raw_data, city["name"])
                 if processed:
                     records.append(processed)
-                    print (f"Collected data for {city['name']}: {processed['temperature']}C, {processed['weather_description']}")
+                    logger.info(f"Collected data for {city['name']}: {processed['temperature']}C, {processed['weather_description']}")
 
         if records:
             self.upsert_records(records)
 
-        print (f"Collection complete. Processed {len(records)} cities.\n")
+        logger.info(f"Collection complete. Processed {len(records)} cities.\n")
 
 
     def upsert_records(self, records):
@@ -122,10 +134,10 @@ class WeatherCollector:
         if operation:
             try:
                 result = self.collection.bulk_write(operation)
-                print (f"Database sync: {result.upserted_count} new records")
-                print (f"Number of existing records updated is: {result.modified_count}")
+                logger.info(f"Database sync: {result.upserted_count} new records")
+                logger.info(f"Number of existing records updated is: {result.modified_count}")
             except Exception as e:
-                print (f"Database write failed: {e}")
+                logger.error(f"Database write failed: {e}")
 
 if __name__ == "__main__":
     collector = WeatherCollector()
